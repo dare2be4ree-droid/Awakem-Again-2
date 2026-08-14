@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Checkout · Amber's Alchemy Apothecary</title>
+  <script src="https://js.stripe.com/v3/"></script>
+  <style>
+    :root { --navy:#1c2541; --salmon:#f4978e; --cream:#fdfaf6; --ink:#2b2b2b; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Georgia,'Times New Roman',serif; background:var(--cream); color:var(--ink); }
+    .wrap { max-width:760px; margin:0 auto; padding:2rem 1.25rem 4rem; }
+    h1 { color:var(--navy); text-align:center; font-size:1.6rem; }
+    .back { display:inline-block; color:var(--navy); text-decoration:none; margin-bottom:1rem; }
+    #checkout { margin-top:1rem; }
+    .msg { text-align:center; color:var(--navy); padding:2rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <a class="back" href="/">← Back to the apothecary</a>
+    <h1>Secure Checkout 🌿</h1>
+    <div id="checkout"><p class="msg">Preparing your secure checkout…</p></div>
+  </div>
+
+  <script>
+    var stripe = Stripe('pk_test_REPLACE_WITH_YOUR_PUBLISHABLE_KEY'); // publishable key — safe in browser
+    var STASH_KEY = 'aaCheckoutCart';
+
+    function getStashedCart() {
+      try { return JSON.parse(localStorage.getItem(STASH_KEY) || '[]'); }
+      catch (_) { return []; }
+    }
+
+    async function initCheckout() {
+      var el = document.getElementById('checkout');
+      var items = getStashedCart();
+      if (!items.length) {
+        el.innerHTML = '<p class="msg">Your cart is empty. <a href="/">Return to shop</a>.</p>';
+        return;
+      }
+      try {
+        var checkout = await stripe.initEmbeddedCheckout({
+          fetchClientSecret: async function () {
+            var res = await fetch('/.netlify/functions/create-checkout', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ items: items }),
+            });
+            if (!res.ok) throw new Error('Checkout could not start (' + res.status + ')');
+            return (await res.json()).clientSecret;
+          },
+        });
+        el.innerHTML = '';
+        checkout.mount('#checkout');
+      } catch (err) {
+        console.error('[checkout]', err.message);
+        el.innerHTML = '<p class="msg">Something went wrong. Please <a href="/">return to the shop</a> and try again.</p>';
+      }
+    }
+    initCheckout();
+  </script>
+</body>
+</html>

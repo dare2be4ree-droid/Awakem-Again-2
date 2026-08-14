@@ -1,0 +1,58 @@
+;;
+;; Domain:     awakenagain.com.
+;; Exported:   2026-08-04 17:26:42
+;;
+;; This file is intended for use for informational and archival
+;; purposes ONLY and MUST be edited before use on a production
+;; DNS server.  In particular, you must:
+;;   -- update the SOA record with the correct authoritative name server
+;;   -- update the SOA record with the contact e-mail address information
+;;   -- update the NS record(s) with the authoritative name servers for this domain.
+;;
+;; For further information, please consult the BIND documentation
+;; located on the following website:
+;;
+;; http://www.isc.org/
+;;
+;; And RFC 1035:
+;;
+;; http://www.ietf.org/rfc/rfc1035.txt
+;;
+;; Please note that we do NOT offer technical support for any use
+;; of this zone data, the BIND name server, or any other third-party
+;; DNS software.
+;;
+;; Use at your own risk.
+;; SOA Record
+awakenagain.com	3600	IN	SOA	melnicoff.ns.cloudflare.com. dns.cloudflare.com. 2053753100 10000 2400 604800 3600
+
+;; NS Records
+awakenagain.com.	86400	IN	NS	melnicoff.ns.cloudflare.com.
+awakenagain.com.	86400	IN	NS	paislee.ns.cloudflare.com.
+
+;; A Records
+awakenagain.com.	1	IN	A	34.111.79.208 ; cf_tags=cf-proxied:true
+www.awakenagain.com.	1	IN	A	34.111.79.208 ; cf_tags=cf-proxied:true
+
+;; MX Records
+awakenagain.com.	3600	IN	MX	10 inbound-smtp.us-east-1.amazonaws.com.
+send.awakenagain.com.	3600	IN	MX	10 feedback-smtp.us-east-1.amazonses.com.
+
+;; TXT Records
+awakenagain.com.	1	IN	TXT	"v=spf1 include:AwakenAgain.com ~all"
+awakenagain.com.	1	IN	TXT	"v=spf1 include:_spf.resend.com-all"
+awakenagain.com.	1	IN	TXT	"v=spf1 ip4:34.111.179.208 include:AwakenAgain.com +all"
+awakenagain.com.	1	IN	TXT	"A remedy created specifically for your body, spirit, and present season of healing. After you complete the Herbal Allies Quiz, I will intuitively blend the herbs revealed as your personal allies and craft them into the healing form you select. Every formu" "la is made in small batches with intention, botanical wisdom, and care\226\128\148never mass-produced and never one-size-fits-all."
+awakenagain.com.	1	IN	TXT	"v=spf1 -all"
+awakenagain.com.	1	IN	TXT	"v=spf1 include:_spf.resend.com \\~all"
+awakenagain.com.	3600	IN	TXT	"google-site-verification=7fufzQqMJJxt0Qw_gPl1pz8XX3N1ReNrTTjSnCWsbrs"
+awakenagain.com.	3600	IN	TXT	"resend-domain-verification=81bf2690ecd3f88c692763eb9b60e060"
+awakenagain.com.	3600	IN	TXT	"replit-verify=82f34b73-563e-46f6-9970-65176f1d5e58"
+awakenagain.com.	1	IN	TXT	"replit-verify=2ea94663-f0ab-415b-8260-98fe1c577d67"
+awakenagain.com.	3600	IN	TXT	"google-site-verification=J5y4ukfbFa7tqvZlVzKRanIYcdKc7HXZn7y0c3hM3QA"
+_dmarc.awakenagain.com.	1	IN	TXT	"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:Dare2be4ree@gmail.com"
+_dmarc.awakenagain.com.	1	IN	TXT	"v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s; rua=mailto:Awaken@consultant.com"
+*._domainkey.awakenagain.com.	1	IN	TXT	"v=DKIM1; p="
+resend._domainkey.awakenagain.com.	3600	IN	TXT	"p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCy2RzQUWvaj/mfP9cRzx1uef9OwhX+OzRxfIkO+LDhMFu3/TeDEyC4MnzZ96AdLmFowAZDsxjbxVRTQyDQm3nrfbLLSbDFk/NGT9TwQGhKehnzliN57C44psKjD3+sDxapWE3FapWdeDv+Ycub1qUn//TreIvRd+xVq3QOslvc3wIDAQAB"
+send.awakenagain.com.	3600	IN	TXT	"v=spf1 include:amazonses.com ~all"
+www.awakenagain.com.	3600	IN	TXT	"replit-verify=2ea94663-f0ab-415b-8260-98fe1c577d67"
